@@ -5,17 +5,18 @@ public class Main {
 
     public static void main(String[] args) {
 
-        RideBookingSystem rideBookingSystem = new RideBookingSystem();
+        RideBookingSystem system = new RideBookingSystem();
 
-        User user1 = new User(1, "Abhishek", "abhi@gmail.com", "1234");
-        User user2 = new User(2, "Rahul", "rahul@gmail.com", "1111");
+        User user1 = system.signup("Abhishek", "abhi@gmail.com", "1234");
+        User user2 = system.signup("Rahul", "rahul@gmail.com", "1111");
 
-        rideBookingSystem.createRide(1, "Jaipur", "Delhi", 5, 725.00, user1);
-        rideBookingSystem.createRide(2, "Greater Noida", "Agra", 3, 340.00, user1);
-        rideBookingSystem.createRide(3, "Gurugram", "Faridabad", 2, 180.00, user2);
-        rideBookingSystem.createRide(4, "Gurugram", "Delhi", 2, 80.00, user2);
-        rideBookingSystem.createRide(5, "Gurugram", "Varanasi", 2, 340.00, user1);
+        system.createRide("Jaipur", "Delhi", 5, 725, user1);
+        system.createRide("Greater Noida", "Agra", 3, 340, user1);
+        system.createRide("Gurugram", "Faridabad", 2, 180, user2);
 
-        System.out.println(rideBookingSystem.showAllRide());
+        System.out.println(system.showAllRides());
+
+        Booking booking = system.bookRide(1, user2, 2);
+        System.out.println(booking);
     }
 }
