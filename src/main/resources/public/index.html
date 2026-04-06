@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideFlow - Smart Ride Booking</title>
+    <meta name="description" content="Modern ride booking platform built with Java, SQLite, and a rich web interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+    <span class="blob blob-one"></span>
+    <span class="blob blob-two"></span>
+    <span class="blob blob-three"></span>
+</div>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">RF</span>
+        <span class="brand-name">RideFlow</span>
+    </a>
+    <div class="topbar-actions">
+        <div id="userPill" class="user-pill">Guest mode</div>
+        <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+    </div>
+</header>
+
+<main class="main-layout">
+    <section class="card hero reveal">
+        <div class="hero-copy">
+            <p class="eyebrow">Built for modern city mobility</p>
+            <h1>Book, publish, and manage rides in one smooth dashboard</h1>
+            <p class="hero-subtitle">High-performance booking flow, secure authentication, live availability, and elegant experience across desktop and mobile.</p>
+            <div class="hero-actions">
+                <a href="#rideExplorer" class="btn btn-primary">Explore Rides</a>
+                <a href="#publishRide" class="btn btn-outline">Publish Ride</a>
+            </div>
+        </div>
+        <div id="statsGrid" class="stats-grid"></div>
+    </section>
+
+    <section class="split-grid">
+        <article class="card auth-card reveal">
+            <div class="section-header">
+                <h2>Account Access</h2>
+                <p id="authNotice">Login or create an account to start booking.</p>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Authentication tabs">
+                <button id="loginTab" class="tab active" type="button" role="tab" aria-selected="true">Login</button>
+                <button id="signupTab" class="tab" type="button" role="tab" aria-selected="false">Sign Up</button>
+            </div>
+
+            <form id="loginForm" class="stack-form" autocomplete="on">
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Minimum 6 characters" required minlength="6">
+                </label>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <form id="signupForm" class="stack-form hidden" autocomplete="on">
+                <label>Full Name
+                    <input type="text" name="name" placeholder="Your full name" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Minimum 6 characters" required minlength="6">
+                </label>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </article>
+
+        <article id="publishRide" class="card publish-card reveal">
+            <div class="section-header">
+                <h2>Publish New Ride</h2>
+                <p>Share your trip and earn while helping others commute smarter.</p>
+            </div>
+
+            <form id="createRideForm" class="stack-form">
+                <label>Source
+                    <input type="text" name="source" placeholder="e.g. Noida" required>
+                </label>
+                <label>Destination
+                    <input type="text" name="destination" placeholder="e.g. Delhi" required>
+                </label>
+                <div class="inline-fields">
+                    <label>Total Seats
+                        <input type="number" name="totalSeats" min="1" max="8" value="2" required>
+                    </label>
+                    <label>Fare per Seat
+                        <input type="number" name="fare" min="1" step="0.01" placeholder="e.g. 150" required>
+                    </label>
+                </div>
+                <label>Departure Time
+                    <input type="datetime-local" name="departureTime">
+                </label>
+                <button type="submit" class="btn btn-primary">Publish Ride</button>
+            </form>
+        </article>
+    </section>
+
+    <section id="rideExplorer" class="card reveal">
+        <div class="section-header">
+            <h2>Ride Explorer</h2>
+            <p>Search by route and seat requirement. Book instantly when you find a match.</p>
+        </div>
+
+        <form id="searchForm" class="search-grid">
+            <label>From
+                <input type="text" name="source" placeholder="Any source">
+            </label>
+            <label>To
+                <input type="text" name="destination" placeholder="Any destination">
+            </label>
+            <label>Seats Needed
+                <input type="number" name="seats" min="1" placeholder="1">
+            </label>
+            <div class="search-actions">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <button id="resetSearchBtn" type="button" class="btn btn-outline">Reset</button>
+            </div>
+        </form>
+
+        <div id="ridesContainer" class="rides-grid"></div>
+    </section>
+
+    <section class="card reveal">
+        <div class="section-header">
+            <h2>My Bookings</h2>
+            <p>Track your confirmed trips and cancel when plans change.</p>
+        </div>
+        <div id="bookingsContainer" class="bookings-grid"></div>
+    </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

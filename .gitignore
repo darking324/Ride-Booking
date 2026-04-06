@@ -28,3 +28,13 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Maven ###
+target/
+.tools/
+
+### Local Database ###
+ride_booking.db
+ride_booking.db-journal
+ride_booking.db-shm
+ride_booking.db-wal
